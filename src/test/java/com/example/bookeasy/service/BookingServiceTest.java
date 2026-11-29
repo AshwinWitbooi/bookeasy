@@ -13,6 +13,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 
 import com.example.bookeasy.controller.dto.CreateBookingRequest;
+import com.example.bookeasy.controller.model.CreateBookingForm;
 import com.example.bookeasy.entities.Booking;
 import com.example.bookeasy.entities.Booking.BookingStatus;
 import com.example.bookeasy.exception.RestAPIException;
@@ -60,6 +61,41 @@ class BookingServiceTest {
 		assertEquals("Main Hall", response.getVenue());
 		assertEquals("Planning session", response.getDescription());
 		assertEquals(com.example.bookeasy.controller.dto.Booking.StatusEnum.CONFIRMED, response.getStatus());
+	}
+
+	@Test
+	void createBookingPersistsFormMappedBookingAndReturnsResponse() {
+		when(bookingRepository.save(any(Booking.class)))
+				.thenAnswer(invocation -> invocation.getArgument(0));
+		CreateBookingForm form = new CreateBookingForm(
+				"Jane Doe",
+				"jane.doe@example.com",
+				LocalDate.of(2026, 12, 1),
+				"14:30");
+		form.setVenue("Main Hall");
+		form.setDescription("Planning session");
+		form.setStatus(CreateBookingRequest.StatusEnum.CANCELLED);
+
+		com.example.bookeasy.controller.dto.Booking response = bookingService.createBooking(form);
+
+		ArgumentCaptor<Booking> bookingCaptor = ArgumentCaptor.forClass(Booking.class);
+		verify(bookingRepository).save(bookingCaptor.capture());
+		Booking savedBooking = bookingCaptor.getValue();
+		assertEquals("Jane Doe", savedBooking.getCustomerName());
+		assertEquals("jane.doe@example.com", savedBooking.getCustomerEmail());
+		assertEquals(LocalDate.of(2026, 12, 1), savedBooking.getBookingDate());
+		assertEquals(LocalTime.of(14, 30), savedBooking.getBookingTime());
+		assertEquals("Main Hall", savedBooking.getVenue());
+		assertEquals("Planning session", savedBooking.getDescription());
+		assertEquals(BookingStatus.CANCELLED, savedBooking.getStatus());
+
+		assertEquals("Jane Doe", response.getCustomerName());
+		assertEquals("jane.doe@example.com", response.getCustomerEmail());
+		assertEquals(LocalDate.of(2026, 12, 1), response.getBookingDate());
+		assertEquals("14:30", response.getBookingTime());
+		assertEquals("Main Hall", response.getVenue());
+		assertEquals("Planning session", response.getDescription());
+		assertEquals(com.example.bookeasy.controller.dto.Booking.StatusEnum.CANCELLED, response.getStatus());
 	}
 
 	@Test
