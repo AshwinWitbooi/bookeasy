@@ -8,6 +8,7 @@ import java.time.format.DateTimeFormatter;
 import org.springframework.stereotype.Component;
 
 import com.example.bookeasy.controller.dto.CreateBookingRequest;
+import com.example.bookeasy.controller.model.CreateBookingForm;
 import com.example.bookeasy.entities.Booking;
 import com.example.bookeasy.entities.Booking.BookingStatus;
 
@@ -15,6 +16,29 @@ import com.example.bookeasy.entities.Booking.BookingStatus;
 public class BookingMapper {
 
 	public Booking toEntity(CreateBookingRequest source) {
+		if (source == null) {
+			return null;
+		}
+
+		BookingStatus status;
+		if (source.getStatus() == CreateBookingRequest.StatusEnum.CANCELLED) {
+			status = BookingStatus.CANCELLED;
+		} else {
+			status = BookingStatus.CONFIRMED;
+		}
+
+		Booking target = new Booking(
+				source.getCustomerName(),
+				source.getCustomerEmail(),
+				source.getBookingDate(),
+				source.getBookingTime() == null ? null : LocalTime.parse(source.getBookingTime()),
+				source.getDescription(),
+				status);
+		target.setVenue(source.getVenue());
+		return target;
+	}
+
+	public Booking toEntity(CreateBookingForm source) {
 		if (source == null) {
 			return null;
 		}
