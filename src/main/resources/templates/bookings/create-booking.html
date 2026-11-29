@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Create Booking</title>
+</head>
+<body>
+	<h1>Create Booking</h1>
+	<form th:object="${createBookingForm}" method="post">
+		<div>
+			<label for="customerName">Customer name</label>
+			<input type="text" th:field="*{customerName}">
+		</div>
+		<div>
+			<label for="customerEmail">Customer email</label>
+			<input type="email" th:field="*{customerEmail}">
+		</div>
+		<div>
+			<label for="bookingDate">Booking date</label>
+			<input type="date" th:field="*{bookingDate}">
+		</div>
+		<div>
+			<label for="bookingTime">Booking time</label>
+			<input type="time" th:field="*{bookingTime}">
+		</div>
+		<div>
+			<label for="venue">Venue</label>
+			<input type="text" th:field="*{venue}">
+		</div>
+		<div>
+			<label for="description">Description</label>
+			<textarea th:field="*{description}"></textarea>
+		</div>
+		<button type="submit">Create booking</button>
+	</form>
+</body>
+</html>
