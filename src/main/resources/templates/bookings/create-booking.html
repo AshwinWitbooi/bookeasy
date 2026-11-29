@@ -6,30 +6,42 @@
 </head>
 <body>
 	<h1>Create Booking</h1>
-	<form th:object="${createBookingForm}" method="post">
+	<form th:action="@{/ui/bookings/create}" th:object="${createBookingForm}" method="post">
+		<div th:if="${#fields.hasAnyErrors()}">
+			<p>Please correct the errors below and submit the form again.</p>
+		</div>
+		<div th:if="${#fields.hasGlobalErrors()}">
+			<p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+		</div>
 		<div>
 			<label for="customerName">Customer name</label>
 			<input type="text" th:field="*{customerName}">
+			<p th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></p>
 		</div>
 		<div>
 			<label for="customerEmail">Customer email</label>
 			<input type="email" th:field="*{customerEmail}">
+			<p th:if="${#fields.hasErrors('customerEmail')}" th:errors="*{customerEmail}"></p>
 		</div>
 		<div>
 			<label for="bookingDate">Booking date</label>
 			<input type="date" th:field="*{bookingDate}">
+			<p th:if="${#fields.hasErrors('bookingDate')}" th:errors="*{bookingDate}"></p>
 		</div>
 		<div>
 			<label for="bookingTime">Booking time</label>
 			<input type="time" th:field="*{bookingTime}">
+			<p th:if="${#fields.hasErrors('bookingTime')}" th:errors="*{bookingTime}"></p>
 		</div>
 		<div>
 			<label for="venue">Venue</label>
 			<input type="text" th:field="*{venue}">
+			<p th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}"></p>
 		</div>
 		<div>
 			<label for="description">Description</label>
 			<textarea th:field="*{description}"></textarea>
+			<p th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
 		</div>
 		<button type="submit">Create booking</button>
 	</form>

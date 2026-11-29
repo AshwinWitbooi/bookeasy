@@ -2,6 +2,10 @@ package com.example.bookeasy.controller.model;
 
 import java.time.LocalDate;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.lang.Nullable;
 
@@ -9,17 +13,28 @@ import com.example.bookeasy.controller.dto.CreateBookingRequest;
 
 public class CreateBookingForm {
 
+	@NotNull(message = "Customer name is required")
+	@Size(min = 2, max = 150)
 	private String customerName;
 
+	@NotNull(message = "Customer email is required")
+	@Size(max = 254)
+	@Email
 	private String customerEmail;
 
 	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+	@NotNull(message = "Booking date is required")
 	private LocalDate bookingDate;
 
+	@NotNull(message = "Booking time is required")
+	@Pattern(regexp = "^(?:[01]\\d|2[0-3]):[0-5]\\d$")
 	private String bookingTime;
 
+	@NotNull(message = "Venue is required")
+	@Size(min = 2, max = 255)
 	private String venue;
 
+	@Size(max = 1000)
 	private @Nullable String description;
 
 	private CreateBookingRequest.StatusEnum status = CreateBookingRequest.StatusEnum.PENDING;

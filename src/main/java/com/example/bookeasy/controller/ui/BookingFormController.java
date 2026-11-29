@@ -1,0 +1,41 @@
+package com.example.bookeasy.controller.ui;
+
+import jakarta.validation.Valid;
+import com.example.bookeasy.controller.model.CreateBookingForm;
+import com.example.bookeasy.service.BookingService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/ui/bookings")
+public class BookingFormController {
+
+	private final BookingService bookingService;
+
+	public BookingFormController(BookingService bookingService) {
+		this.bookingService = bookingService;
+	}
+
+	@GetMapping("/new")
+	public String showCreateBookingForm(Model model) {
+		model.addAttribute("createBookingForm", new CreateBookingForm());
+		return "bookings/create-booking";
+	}
+
+	@PostMapping("/create")
+	public String createBooking(
+			@Valid @ModelAttribute("createBookingForm") CreateBookingForm form,
+			BindingResult bindingResult) {
+		if (bindingResult.hasErrors()) {
+			return "bookings/create-booking";
+		}
+
+		bookingService.createBooking(form);
+		return "redirect:/ui/bookings/new";
+	}
+}
