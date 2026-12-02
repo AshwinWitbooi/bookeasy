@@ -13,11 +13,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/ui/bookings")
-public class BookingFormController {
+public class BookingUIController {
 
 	private final BookingService bookingService;
 
-	public BookingFormController(BookingService bookingService) {
+	public BookingUIController(BookingService bookingService) {
 		this.bookingService = bookingService;
 	}
 
@@ -37,5 +37,10 @@ public class BookingFormController {
 
 		bookingService.createBooking(form);
 		return "redirect:/ui/bookings/new";
+	}
+
+	@GetMapping("/main")
+	public String showMainPage() {
+		return "bookeasy-main";
 	}
 }
