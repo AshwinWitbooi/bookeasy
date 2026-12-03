@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Error | BookEasy</title>
+
+	<!-- Google Fonts: Inter -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+	<!-- Bootstrap 5 CSS via CDN -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<!-- Bootstrap Icons via CDN -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+	<style>
+		:root {
+			--primary-baby-blue: #89CFF0;
+			--secondary-light-blue: #DFF3FC;
+			--bg-surface: #F8FAFC;
+			--text-dark: #263445;
+			--text-muted: #5A6B7C;
+			--white: #FFFFFF;
+			--accent-blue: #5DADE2;
+		}
+
+		body {
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			background-color: var(--bg-surface);
+			color: var(--text-dark);
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			-webkit-font-smoothing: antialiased;
+			overflow-x: hidden;
+		}
+
+		/* Navigation Bar Styling */
+		.navbar-custom {
+			background-color: var(--white);
+			box-shadow: 0 2px 12px rgba(38, 52, 69, 0.06);
+			border-bottom: 3px solid var(--primary-baby-blue);
+			padding-top: 0.85rem;
+			padding-bottom: 0.85rem;
+		}
+
+		.navbar-brand {
+			font-weight: 700;
+			font-size: 1.25rem;
+			color: var(--text-dark);
+			display: flex;
+			align-items: center;
+			gap: 0.6rem;
+			letter-spacing: -0.02em;
+			transition: color 0.2s ease;
+		}
+
+		.navbar-brand:hover,
+		.navbar-brand:focus {
+			color: var(--accent-blue);
+		}
+
+		.brand-badge {
+			background-color: var(--primary-baby-blue);
+			color: var(--text-dark);
+			width: 36px;
+			height: 36px;
+			border-radius: 10px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.1rem;
+		}
+
+		.navbar-nav .nav-link {
+			color: var(--text-dark);
+			font-weight: 500;
+			font-size: 0.95rem;
+			padding: 0.5rem 1rem;
+			margin: 0 0.15rem;
+			border-radius: 8px;
+			transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+		}
+
+		.navbar-nav .nav-link:hover,
+		.navbar-nav .nav-link:focus {
+			background-color: var(--secondary-light-blue);
+			color: var(--text-dark);
+		}
+
+		.navbar-toggler {
+			border: 1px solid var(--primary-baby-blue);
+			padding: 0.4rem 0.65rem;
+			border-radius: 8px;
+		}
+
+		.navbar-toggler:focus {
+			box-shadow: 0 0 0 0.2rem rgba(137, 207, 240, 0.45);
+		}
+
+		/* Error Card Container */
+		main {
+			flex: 1;
+			display: flex;
+			align-items: center;
+		}
+
+		.error-card {
+			background-color: var(--white);
+			border: none;
+			border-radius: 16px;
+			box-shadow: 0 4px 20px rgba(38, 52, 69, 0.045);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.error-card::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 6px;
+			background: linear-gradient(90deg, var(--primary-baby-blue), var(--accent-blue));
+		}
+
+		.error-icon-wrapper {
+			width: 72px;
+			height: 72px;
+			border-radius: 18px;
+			background-color: var(--secondary-light-blue);
+			color: var(--text-dark);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 2rem;
+			margin-bottom: 1.5rem;
+		}
+
+		.error-title {
+			font-weight: 700;
+			font-size: 2rem;
+			letter-spacing: -0.025em;
+			color: red;
+			margin-bottom: 0.85rem;
+		}
+
+		.error-description {
+			color: var(--text-muted);
+			font-size: 1rem;
+			line-height: 1.6;
+			max-width: 520px;
+			margin: 0 auto 2rem auto;
+		}
+
+		/* Action Buttons */
+		.btn-primary-custom {
+			background-color: var(--primary-baby-blue);
+			border: 1px solid var(--primary-baby-blue);
+			color: var(--text-dark);
+			font-weight: 600;
+			font-size: 0.95rem;
+			border-radius: 10px;
+			padding: 0.65rem 1.5rem;
+			min-height: 44px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.45rem;
+			transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+		}
+
+		.btn-primary-custom:hover,
+		.btn-primary-custom:focus {
+			background-color: var(--accent-blue);
+			border-color: var(--accent-blue);
+			color: var(--white);
+			transform: translateY(-1px);
+			box-shadow: 0 6px 16px rgba(93, 173, 226, 0.25);
+		}
+
+		.btn-secondary-custom {
+			background-color: var(--secondary-light-blue);
+			border: 1px solid transparent;
+			color: var(--text-dark);
+			font-weight: 600;
+			font-size: 0.95rem;
+			border-radius: 10px;
+			padding: 0.65rem 1.5rem;
+			min-height: 44px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.45rem;
+			transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+		}
+
+		.btn-secondary-custom:hover,
+		.btn-secondary-custom:focus {
+			background-color: var(--primary-baby-blue);
+			color: var(--text-dark);
+			transform: translateY(-1px);
+		}
+
+		/* Secondary Error Details */
+		.error-details {
+			margin-top: 2rem;
+			padding-top: 1.5rem;
+			border-top: 1px solid rgba(38, 52, 69, 0.08);
+			text-align: left;
+			font-size: 0.875rem;
+			color: var(--text-muted);
+		}
+
+		.error-details-heading {
+			font-weight: 600;
+			font-size: 0.8rem;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			color: var(--text-dark);
+			margin-bottom: 0.75rem;
+		}
+
+		.error-meta-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem 0.75rem;
+			margin-bottom: 0.4rem;
+		}
+
+		.error-meta-label {
+			font-weight: 600;
+			color: var(--text-dark);
+		}
+
+		/* Subtle Footer */
+		.footer-custom {
+			color: var(--text-muted);
+			font-size: 0.875rem;
+			padding: 1.25rem 0;
+			border-top: 1px solid rgba(38, 52, 69, 0.06);
+			background-color: var(--white);
+		}
+
+		@media (max-width: 991.98px) {
+			.navbar-nav {
+				padding-top: 0.75rem;
+				gap: 0.25rem;
+			}
+		}
+
+		@media (max-width: 575.98px) {
+			.error-title {
+				font-size: 1.55rem;
+			}
+
+			.error-actions {
+				flex-direction: column;
+				width: 100%;
+			}
+
+			.btn-primary-custom,
+			.btn-secondary-custom {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<!-- Top Navigation Bar -->
+	<header>
+		<nav class="navbar navbar-expand-lg navbar-custom" aria-label="Main Navigation">
+			<div class="container">
+				<a class="navbar-brand" th:href="@{/}">
+					<span class="brand-badge">
+						<i class="bi bi-layers-fill" aria-hidden="true"></i>
+					</span>
+					<span>BookEasy</span>
+				</a>
+
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+						data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+						aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<div class="collapse navbar-collapse" id="mainNavbar">
+					<ul class="navbar-nav ms-auto">
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/Create}">
+								<i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Create Booking
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/View}">
+								<i class="bi bi-eye me-1" aria-hidden="true"></i>View Booking
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/List}">
+								<i class="bi bi-list-ul me-1" aria-hidden="true"></i>Bookings List
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/Update}">
+								<i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Update Booking
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/Delete}">
+								<i class="bi bi-trash3 me-1" aria-hidden="true"></i>Delete Booking
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<!-- Main Error Content -->
+	<main class="container py-4 py-md-5">
+		<div class="row justify-content-center w-100 mx-0">
+			<div class="col-12 col-md-10 col-lg-8 col-xl-7 px-0 px-sm-3">
+				<section class="card error-card rounded-3 text-center" aria-labelledby="error-heading">
+					<div class="card-body p-4 p-sm-5">
+						<div class="error-icon-wrapper" aria-hidden="true">
+							<i class="bi bi-exclamation-circle"></i>
+						</div>
+
+						<h1 id="error-heading" class="error-title">Oops! Something Went Wrong</h1>
+
+						<p class="error-description">
+							We're sorry, but we couldn't complete your request. Please try again or return to the home page.
+						</p>
+
+						<div class="d-flex flex-wrap justify-content-center gap-3 error-actions">
+							<a th:href="@{/}" class="btn btn-primary-custom">
+								<i class="bi bi-house-door" aria-hidden="true"></i>
+								<span>Back to Home</span>
+							</a>
+							<button type="button" class="btn btn-secondary-custom" onclick="window.history.back()">
+								<i class="bi bi-arrow-left" aria-hidden="true"></i>
+								<span>Go Back</span>
+							</button>
+						</div>
+
+						<div class="error-details"
+							 th:if="${status != null or error != null or message != null or path != null or timestamp != null}">
+							<div class="error-details-heading">Request Details</div>
+
+							<div class="error-meta-row" th:if="${status != null}">
+								<span class="error-meta-label">Status:</span>
+								<span th:text="${status}"></span>
+								<span th:if="${error != null}" th:text="${error}"></span>
+							</div>
+
+							<div class="error-meta-row" th:if="${status == null and error != null}">
+								<span class="error-meta-label">Error:</span>
+								<span th:text="${error}"></span>
+							</div>
+
+							<div class="error-meta-row" th:if="${message != null and !#strings.isEmpty(message)}">
+								<span class="error-meta-label">Message:</span>
+								<span th:text="${message}"></span>
+							</div>
+
+							<div class="error-meta-row" th:if="${path != null and !#strings.isEmpty(path)}">
+								<span class="error-meta-label">Path:</span>
+								<span th:text="${path}"></span>
+							</div>
+
+							<div class="error-meta-row" th:if="${timestamp != null}">
+								<span class="error-meta-label">Timestamp:</span>
+								<span th:text="${timestamp}"></span>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="footer-custom text-center mt-auto">
+		<div class="container">
+			<span>BookEasy &mdash; Booking &amp; Reservation Management</span>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
