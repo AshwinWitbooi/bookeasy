@@ -40,6 +40,9 @@ public class Booking {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	@Column(name = "booking_reference_number", unique = true)
+	private String bookingReferenceNumber;
+
 	@NotBlank
 	@Size(max = CUSTOMER_NAME_MAX_LENGTH)
 	@Column(name = "customer_name", nullable = false, length = CUSTOMER_NAME_MAX_LENGTH)
