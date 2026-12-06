@@ -27,6 +27,8 @@ public class Booking {
 
   private String id;
 
+  private String bookingReferenceNumber;
+
   private String customerName;
 
   private String customerEmail;
@@ -121,6 +123,25 @@ public class Booking {
 
   public void setId(String id) {
     this.id = id;
+  }
+
+  public Booking bookingReferenceNumber(String bookingReferenceNumber) {
+    this.bookingReferenceNumber = bookingReferenceNumber;
+    return this;
+  }
+
+  /**
+   * Get bookingReferenceNumber
+   * @return bookingReferenceNumber
+   */
+  @Schema(name = "bookingReferenceNumber", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("bookingReferenceNumber")
+  public String getBookingReferenceNumber() {
+    return bookingReferenceNumber;
+  }
+
+  public void setBookingReferenceNumber(String bookingReferenceNumber) {
+    this.bookingReferenceNumber = bookingReferenceNumber;
   }
 
   public Booking customerName(String customerName) {

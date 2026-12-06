@@ -1,9 +1,12 @@
 package com.example.bookeasy.mapper;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
@@ -35,6 +38,7 @@ public class BookingMapper {
 				source.getDescription(),
 				status);
 		target.setVenue(source.getVenue());
+		target.setBookingReferenceNumber(generateBookingReferenceNumber());
 		return target;
 	}
 
@@ -76,6 +80,7 @@ public class BookingMapper {
 		com.example.bookeasy.controller.dto.Booking target =
 				new com.example.bookeasy.controller.dto.Booking();
 		target.setId(source.getId() == null ? null : source.getId().toString());
+		target.setBookingReferenceNumber(source.getBookingReferenceNumber());
 		target.setCustomerName(source.getCustomerName());
 		target.setCustomerEmail(source.getCustomerEmail());
 		target.setBookingDate(source.getBookingDate());
@@ -92,5 +97,10 @@ public class BookingMapper {
 				? null
 				: OffsetDateTime.of(source.getUpdatedAt(), ZoneOffset.UTC));
 		return target;
+	}
+
+	private String generateBookingReferenceNumber() {
+		return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
+				+ "-" + UUID.randomUUID().toString().replace("-", "").toUpperCase(Locale.ROOT);
 	}
 }
