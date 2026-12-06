@@ -108,6 +108,14 @@ public class Booking {
 		return id;
 	}
 
+	public String getBookingReferenceNumber() {
+		return bookingReferenceNumber;
+	}
+
+	public void setBookingReferenceNumber(String bookingReferenceNumber) {
+		this.bookingReferenceNumber = bookingReferenceNumber;
+	}
+
 	public String getCustomerName() {
 		return customerName;
 	}
