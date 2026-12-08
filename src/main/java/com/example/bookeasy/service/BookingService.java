@@ -78,4 +78,16 @@ public class BookingService {
 			throw restException;
 		}
 	}
+
+	@Transactional(readOnly = true)
+	public com.example.bookeasy.controller.dto.Booking getBookingByReference(String bookingReference) {
+		Booking booking = bookingRepository.findByBookingReferenceNumber(bookingReference).orElseThrow();
+		return bookingMapper.toDto(booking);
+	}
+
+	@Transactional(readOnly = true)
+	public com.example.bookeasy.controller.dto.Booking getBookingByReferenceNumber(String bookingReferenceNumber) {
+		Booking booking = bookingRepository.findByBookingReferenceNumber(bookingReferenceNumber).orElseThrow();
+		return bookingMapper.toDto(booking);
+	}
 }
