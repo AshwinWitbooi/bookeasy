@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/ui/bookings")
@@ -37,6 +38,20 @@ public class BookingUIController {
 
 		bookingService.createBooking(form);
 		return "redirect:/ui/bookings/new";
+	}
+
+	@GetMapping("/retrieve")
+	public String showRetrieveBookingForm() {
+		return "bookings/retrieve-booking";
+	}
+
+	@PostMapping("/retrieve")
+	public String retrieveBooking(
+			@RequestParam("bookingReference") String bookingReference,
+			Model model) {
+		model.addAttribute("bookingReference", bookingReference);
+		model.addAttribute("booking", bookingService.getBookingByReferenceNumber(bookingReference));
+		return "bookings/retrieve-booking";
 	}
 
 	@GetMapping("/main")
