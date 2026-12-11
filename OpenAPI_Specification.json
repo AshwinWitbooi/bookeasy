@@ -68,6 +68,7 @@
                 },
                 "example": {
                   "id": "1",
+                  "bookingReferenceNumber": "BR-2026-0001",
                   "customerName": "John Doe",
                   "customerEmail": "john.doe@example.com",
                   "bookingDate": "2026-12-01",
@@ -222,6 +223,9 @@
             "type": "string",
             "readOnly": true
           },
+          "bookingReferenceNumber": {
+            "type": "string"
+          },
           "customerName": {
             "type": "string"
           },
@@ -267,6 +271,7 @@
         },
         "required": [
           "id",
+          "bookingReferenceNumber",
           "customerName",
           "customerEmail",
           "bookingDate",
