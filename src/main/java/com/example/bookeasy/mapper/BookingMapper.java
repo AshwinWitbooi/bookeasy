@@ -102,6 +102,6 @@ public class BookingMapper {
 
 	private String generateBookingReferenceNumber() {
 		return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
-				+ "-" + UUID.randomUUID().toString().replace("-", "").toUpperCase(Locale.ROOT);
+				+ "-" + UUID.randomUUID().toString().replace("-", "").toUpperCase(Locale.ROOT).substring(0, 6);
 	}
 }
