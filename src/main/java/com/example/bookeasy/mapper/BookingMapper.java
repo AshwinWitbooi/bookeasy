@@ -36,9 +36,9 @@ public class BookingMapper {
 				source.getBookingDate(),
 				source.getBookingTime() == null ? null : LocalTime.parse(source.getBookingTime()),
 				source.getDescription(),
-				status);
+				status,
+				generateBookingReferenceNumber());
 		target.setVenue(source.getVenue());
-		target.setBookingReferenceNumber(generateBookingReferenceNumber());
 		return target;
 	}
 
@@ -60,7 +60,8 @@ public class BookingMapper {
 				source.getBookingDate(),
 				source.getBookingTime() == null ? null : LocalTime.parse(source.getBookingTime()),
 				source.getDescription(),
-				status);
+				status,
+				generateBookingReferenceNumber());
 		target.setVenue(source.getVenue());
 		return target;
 	}

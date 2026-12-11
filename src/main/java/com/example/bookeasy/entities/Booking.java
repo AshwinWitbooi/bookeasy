@@ -83,13 +83,14 @@ public class Booking {
 	}
 
 	public Booking(String customerName, String customerEmail, LocalDate bookingDate, LocalTime bookingTime,
-			String description, BookingStatus status) {
+			String description, BookingStatus status, String bookingReferenceNumber) {
 		this.customerName = customerName;
 		this.customerEmail = customerEmail;
 		this.bookingDate = bookingDate;
 		this.bookingTime = bookingTime;
 		this.description = description;
 		this.status = status;
+		this.bookingReferenceNumber = bookingReferenceNumber;
 	}
 
 	@PrePersist
