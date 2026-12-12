@@ -142,6 +142,12 @@
 			margin-bottom: 0.45rem;
 		}
 
+		.required-indicator {
+			color: #C92A2A;
+			margin-left: 0.25rem;
+			font-weight: 700;
+		}
+
 		.form-control {
 			background-color: var(--white);
 			color: var(--text-dark);
@@ -299,37 +305,50 @@
 								</ul>
 							</div>
 							<div class="mb-3">
-								<label for="customerName" class="form-label">Customer name</label>
+								<label for="customerName" class="form-label">Customer name
+									<span class="required-indicator" aria-hidden="true">*</span>
+								</label>
 								<input type="text" th:field="*{customerName}" class="form-control"
-									   th:errorclass="is-invalid">
+									   th:errorclass="is-invalid" required pattern=".*\S.*"
+									   title="Customer name is required">
 								<div class="invalid-feedback" th:if="${#fields.hasErrors('customerName')}"
 									 th:errors="*{customerName}"></div>
 							</div>
 							<div class="mb-3">
-								<label for="customerEmail" class="form-label">Customer email</label>
+								<label for="customerEmail" class="form-label">Customer email
+									<span class="required-indicator" aria-hidden="true">*</span>
+								</label>
 								<input type="email" th:field="*{customerEmail}" class="form-control"
-									   th:errorclass="is-invalid">
+									   th:errorclass="is-invalid" required pattern=".*\S.*"
+									   title="Customer email is required">
 								<div class="invalid-feedback" th:if="${#fields.hasErrors('customerEmail')}"
 									 th:errors="*{customerEmail}"></div>
 							</div>
 							<div class="mb-3">
-								<label for="bookingDate" class="form-label">Booking date</label>
+								<label for="bookingDate" class="form-label">Booking date
+									<span class="required-indicator" aria-hidden="true">*</span>
+								</label>
 								<input type="date" th:field="*{bookingDate}" class="form-control"
-									   th:errorclass="is-invalid">
+									   th:errorclass="is-invalid" required>
 								<div class="invalid-feedback" th:if="${#fields.hasErrors('bookingDate')}"
 									 th:errors="*{bookingDate}"></div>
 							</div>
 							<div class="mb-3">
-								<label for="bookingTime" class="form-label">Booking time</label>
+								<label for="bookingTime" class="form-label">Booking time
+									<span class="required-indicator" aria-hidden="true">*</span>
+								</label>
 								<input type="time" th:field="*{bookingTime}" class="form-control"
-									   th:errorclass="is-invalid">
+									   th:errorclass="is-invalid" required>
 								<div class="invalid-feedback" th:if="${#fields.hasErrors('bookingTime')}"
 									 th:errors="*{bookingTime}"></div>
 							</div>
 							<div class="mb-3">
-								<label for="venue" class="form-label">Venue</label>
+								<label for="venue" class="form-label">Venue
+									<span class="required-indicator" aria-hidden="true">*</span>
+								</label>
 								<input type="text" th:field="*{venue}" class="form-control"
-									   th:errorclass="is-invalid">
+									   th:errorclass="is-invalid" required pattern=".*\S.*"
+									   title="Venue is required">
 								<div class="invalid-feedback" th:if="${#fields.hasErrors('venue')}"
 									 th:errors="*{venue}"></div>
 							</div>

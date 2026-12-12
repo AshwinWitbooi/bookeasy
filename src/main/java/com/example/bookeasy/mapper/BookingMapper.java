@@ -100,6 +100,27 @@ public class BookingMapper {
 		return target;
 	}
 
+	public com.example.bookeasy.controller.model.Booking toModel(Booking source) {
+		if (source == null) {
+			return null;
+		}
+
+		com.example.bookeasy.controller.model.Booking target =
+				new com.example.bookeasy.controller.model.Booking();
+		target.setId(source.getId());
+		target.setBookingReferenceNumber(source.getBookingReferenceNumber());
+		target.setCustomerName(source.getCustomerName());
+		target.setCustomerEmail(source.getCustomerEmail());
+		target.setBookingDate(source.getBookingDate());
+		target.setBookingTime(source.getBookingTime());
+		target.setVenue(source.getVenue());
+		target.setDescription(source.getDescription());
+		target.setStatus(source.getStatus());
+		target.setCreatedAt(source.getCreatedAt());
+		target.setUpdatedAt(source.getUpdatedAt());
+		return target;
+	}
+
 	private String generateBookingReferenceNumber() {
 		return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
 				+ "-" + UUID.randomUUID().toString().replace("-", "").toUpperCase(Locale.ROOT).substring(0, 6);

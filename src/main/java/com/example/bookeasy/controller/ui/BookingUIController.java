@@ -50,8 +50,8 @@ public class BookingUIController {
 			@RequestParam("bookingReference") String bookingReference,
 			Model model) {
 		model.addAttribute("bookingReference", bookingReference);
-		model.addAttribute("booking", bookingService.getBookingByReferenceNumber(bookingReference));
-		return "bookings/retrieve-booking";
+		model.addAttribute("booking", bookingService.getUIBookingByReferenceNumber(bookingReference));
+		return "bookings/retrieve-booking-result";
 	}
 
 	@GetMapping("/main")
