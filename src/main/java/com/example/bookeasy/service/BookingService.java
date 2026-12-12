@@ -80,14 +80,13 @@ public class BookingService {
 	}
 
 	@Transactional(readOnly = true)
-	public com.example.bookeasy.controller.dto.Booking getBookingByReference(String bookingReference) {
-		Booking booking = bookingRepository.findByBookingReferenceNumber(bookingReference).orElseThrow();
-		return bookingMapper.toDto(booking);
-	}
-
-	@Transactional(readOnly = true)
 	public com.example.bookeasy.controller.dto.Booking getBookingByReferenceNumber(String bookingReferenceNumber) {
-		Booking booking = bookingRepository.findByBookingReferenceNumber(bookingReferenceNumber).orElseThrow();
+		Booking booking = bookingRepository.findByBookingReferenceNumber(bookingReferenceNumber).orElseThrow(
+			() -> new RestAPIException(
+				HttpStatus.NOT_FOUND,
+				"BOOKING_NOT_FOUND",
+				"Booking with reference number " + bookingReferenceNumber + " not found.")
+		);
 		return bookingMapper.toDto(booking);
 	}
 }
