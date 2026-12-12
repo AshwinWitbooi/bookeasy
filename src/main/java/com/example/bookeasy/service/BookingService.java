@@ -89,4 +89,15 @@ public class BookingService {
 		);
 		return bookingMapper.toDto(booking);
 	}
+
+	@Transactional(readOnly = true)
+	public com.example.bookeasy.controller.model.Booking getUIBookingByReferenceNumber(String bookingReferenceNumber) {
+		Booking booking = bookingRepository.findByBookingReferenceNumber(bookingReferenceNumber).orElseThrow(
+			() -> new RestAPIException(
+				HttpStatus.NOT_FOUND,
+				"BOOKING_NOT_FOUND",
+				"Booking with reference number " + bookingReferenceNumber + " not found.")
+		);
+		return bookingMapper.toModel(booking);
+	}
 }
