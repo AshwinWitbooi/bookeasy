@@ -88,4 +88,48 @@ public interface BookingsApi {
         @Parameter(name = "CreateBookingRequest", description = "", required = true) @Valid @RequestBody CreateBookingRequest createBookingRequest
     );
 
+    /**
+     * GET /api/booking/{bookingReferenceNumber} : Retrieve a booking by reference number
+     * Retrieves the specific booking identified by its booking reference number.
+     *
+     * @param bookingReferenceNumber Unique reference number identifying the booking to retrieve. (required)
+     * @return Booking retrieved successfully. (status code 200)
+     *         or Invalid request data. (status code 400)
+     *         or Authentication required. Missing or invalid authentication. (status code 401)
+     *         or Resource not found. (status code 404)
+     *         or Internal server error. (status code 500)
+     */
+    @Operation(
+        operationId = "getBookingByReferenceNumber",
+        summary = "Retrieve a booking by reference number",
+        description = "Retrieves the specific booking identified by its booking reference number.",
+        tags = { "Bookings" },
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Booking retrieved successfully.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = Booking.class))
+            }),
+            @ApiResponse(responseCode = "400", description = "Invalid request data.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            }),
+            @ApiResponse(responseCode = "401", description = "Authentication required. Missing or invalid authentication.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            }),
+            @ApiResponse(responseCode = "404", description = "Resource not found.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            }),
+            @ApiResponse(responseCode = "500", description = "Internal server error.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            })
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.GET,
+        value = "/api/booking/{bookingReferenceNumber}",
+        produces = { "application/json" }
+    )
+
+    ResponseEntity<Booking> getBookingByReferenceNumber(
+        @Parameter(name = "bookingReferenceNumber", description = "Unique reference number identifying the booking to retrieve.", required = true, in = ParameterIn.PATH) @PathVariable("bookingReferenceNumber") String bookingReferenceNumber
+    );
+
 }

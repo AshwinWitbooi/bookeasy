@@ -25,4 +25,10 @@ public class BookingsController implements BookingsApi {
 				.header("X-Correlation-ID", xCorrelationID)
 				.body(booking);
 	}
+
+	@Override
+	public ResponseEntity<Booking> getBookingByReferenceNumber(String bookingReferenceNumber) {
+		Booking booking = bookingService.getBookingByReferenceNumber(bookingReferenceNumber);
+		return ResponseEntity.status(HttpStatus.OK).body(booking);
+	}
 }

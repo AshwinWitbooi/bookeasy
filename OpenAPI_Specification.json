@@ -97,6 +97,35 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "INVALID_REQUEST",
+                  "message": "Invalid booking date or time.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required. Missing or invalid authentication.",
+            "headers": {
+              "X-Correlation-ID": {
+                "description": "Correlation identifier returned for the request.",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "message": "Authentication required. Missing or invalid authentication.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
                 }
               }
             }
@@ -116,6 +145,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "BOOKING_CONFLICT",
+                  "message": "The booking conflicts with an existing reservation.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
                 }
               }
             }
@@ -135,6 +169,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "VALIDATION_ERROR",
+                  "message": "Request validation failed.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
                 }
               }
             }
@@ -154,6 +193,173 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "SERVER_ERROR",
+                  "message": "Unable to process booking request.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/{bookingReferenceNumber}": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Retrieve a booking by reference number",
+        "description": "Retrieves the specific booking identified by its booking reference number.",
+        "operationId": "getBookingByReferenceNumber",
+        "parameters": [
+          {
+            "name": "bookingReferenceNumber",
+            "in": "path",
+            "required": true,
+            "description": "Unique reference number identifying the booking to retrieve.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Booking identifier."
+                    },
+                    "customerName": {
+                      "type": "string",
+                      "description": "Customer's full name."
+                    },
+                    "customerEmail": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "bookingDate": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "bookingTime": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
+                    "bookingReferenceNumber": {
+                      "type": "string",
+                      "description": "Unique booking reference number."
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Booking description."
+                    },
+                    "venue": {
+                      "type": "string",
+                      "description": "Booking venue."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "customerName",
+                    "customerEmail",
+                    "bookingDate",
+                    "bookingTime",
+                    "status",
+                    "createdAt",
+                    "updatedAt",
+                    "bookingReferenceNumber",
+                    "description",
+                    "venue"
+                  ]
+                },
+                "example": {
+                  "id": "1",
+                  "customerName": "Thabo Mbeki",
+                  "customerEmail": "thabo.mbeki@example.co.za",
+                  "bookingDate": "2026-12-05",
+                  "bookingTime": "14:30",
+                  "status": "confirmed",
+                  "createdAt": "2026-12-11T20:54:38.620248077Z",
+                  "updatedAt": "2026-12-11T20:54:38.620248077Z",
+                  "bookingReferenceNumber": "20261211205438-74FB34",
+                  "description": "Quarterly planning and strategy session",
+                  "venue": "Main Conference Room"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "INVALID_REQUEST",
+                  "message": "Invalid or malformed booking reference number.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required. Missing or invalid authentication.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "message": "Authentication required. Missing or invalid authentication.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "BOOKING_NOT_FOUND",
+                  "message": "No booking was found for the provided reference number.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "SERVER_ERROR",
+                  "message": "Unable to process request. Please contact administrator.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
                 }
               }
             }
