@@ -76,7 +76,7 @@ class BookingServiceTest {
 		form.setDescription("Planning session");
 		form.setStatus(CreateBookingRequest.StatusEnum.CANCELLED);
 
-		com.example.bookeasy.controller.dto.Booking response = bookingService.createBooking(form);
+		com.example.bookeasy.controller.model.Booking response = bookingService.createBooking(form);
 
 		ArgumentCaptor<Booking> bookingCaptor = ArgumentCaptor.forClass(Booking.class);
 		verify(bookingRepository).save(bookingCaptor.capture());
