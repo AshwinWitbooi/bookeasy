@@ -205,6 +205,115 @@
         }
       }
     },
+    "/api/booking/customer/{customerEmail}": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Retrieve bookings by customer email",
+        "description": "Retrieves bookings associated with the specified customer email address.",
+        "operationId": "getBookingsByCustomerEmail",
+        "parameters": [
+          {
+            "name": "customerEmail",
+            "in": "path",
+            "required": true,
+            "description": "Email address identifying the customer whose bookings to retrieve.",
+            "schema": {
+              "type": "string",
+              "format": "email"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bookings retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingList"
+                },
+                "example": [
+                  {
+                    "id": "1",
+                    "customerName": "Thabo Mbeki",
+                    "customerEmail": "thabo.mbeki@example.co.za",
+                    "bookingDate": "2026-12-05",
+                    "bookingTime": "14:30",
+                    "status": "confirmed",
+                    "createdAt": "2026-12-11T20:54:38.620248077Z",
+                    "updatedAt": "2026-12-11T20:54:38.620248077Z",
+                    "bookingReferenceNumber": "20261211205438-74FB34",
+                    "description": "Quarterly planning and strategy session",
+                    "venue": "Main Conference Room"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "INVALID_REQUEST",
+                  "message": "Invalid or malformed booking reference number.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required. Missing or invalid authentication.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "message": "Authentication required. Missing or invalid authentication.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "BOOKING_NOT_FOUND",
+                  "message": "No booking was found for the provided reference number.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "SERVER_ERROR",
+                  "message": "Unable to process request. Please contact administrator.",
+                  "timestamp": "2026-11-25T20:30:00+02:00"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/booking/{bookingReferenceNumber}": {
       "get": {
         "tags": [
@@ -486,6 +595,12 @@
           "createdAt",
           "updatedAt"
         ]
+      },
+      "BookingList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Booking"
+        }
       },
       "ErrorResponse": {
         "type": "object",
