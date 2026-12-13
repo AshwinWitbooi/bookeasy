@@ -3,6 +3,7 @@ package com.example.bookeasy.controller.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 import com.example.bookeasy.entities.Booking.BookingStatus;
 
@@ -13,10 +14,10 @@ public class Booking {
 	private String customerName;
 	private String customerEmail;
 	private LocalDate bookingDate;
-	private LocalTime bookingTime;
+	private String bookingTime;
 	private String venue;
 	private String description;
-	private BookingStatus status;
+	private com.example.bookeasy.controller.dto.Booking.StatusEnum status;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
 
@@ -90,15 +91,28 @@ public class Booking {
 	}
 
 	public Booking bookingTime(LocalTime bookingTime) {
+		this.bookingTime = bookingTime == null
+				? null
+				: bookingTime.format(DateTimeFormatter.ofPattern("HH:mm"));
+		return this;
+	}
+
+	public Booking bookingTime(String bookingTime) {
 		this.bookingTime = bookingTime;
 		return this;
 	}
 
-	public LocalTime getBookingTime() {
+	public String getBookingTime() {
 		return bookingTime;
 	}
 
 	public void setBookingTime(LocalTime bookingTime) {
+		this.bookingTime = bookingTime == null
+				? null
+				: bookingTime.format(DateTimeFormatter.ofPattern("HH:mm"));
+	}
+
+	public void setBookingTime(String bookingTime) {
 		this.bookingTime = bookingTime;
 	}
 
@@ -129,15 +143,27 @@ public class Booking {
 	}
 
 	public Booking status(BookingStatus status) {
-		this.status = status;
+		this.status = status == BookingStatus.CANCELLED
+				? com.example.bookeasy.controller.dto.Booking.StatusEnum.CANCELLED
+				: status == BookingStatus.CONFIRMED
+						? com.example.bookeasy.controller.dto.Booking.StatusEnum.CONFIRMED
+						: null;
 		return this;
 	}
 
-	public BookingStatus getStatus() {
+	public com.example.bookeasy.controller.dto.Booking.StatusEnum getStatus() {
 		return status;
 	}
 
 	public void setStatus(BookingStatus status) {
+		this.status = status == BookingStatus.CANCELLED
+				? com.example.bookeasy.controller.dto.Booking.StatusEnum.CANCELLED
+				: status == BookingStatus.CONFIRMED
+						? com.example.bookeasy.controller.dto.Booking.StatusEnum.CONFIRMED
+						: null;
+	}
+
+	public void setStatus(com.example.bookeasy.controller.dto.Booking.StatusEnum status) {
 		this.status = status;
 	}
 

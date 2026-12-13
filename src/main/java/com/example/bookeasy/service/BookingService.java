@@ -7,6 +7,7 @@ import com.example.bookeasy.controller.model.CreateBookingForm;
 import com.example.bookeasy.entities.Booking;
 import com.example.bookeasy.entities.Booking.BookingStatus;
 import com.example.bookeasy.exception.RestAPIException;
+import com.example.bookeasy.exception.UiException;
 import com.example.bookeasy.mapper.BookingMapper;
 import com.example.bookeasy.repository.BookingRepository;
 import org.springframework.dao.DataAccessException;
@@ -53,7 +54,7 @@ public class BookingService {
 	}
 
 	@Transactional
-	public com.example.bookeasy.controller.dto.Booking createBooking(CreateBookingForm form) {
+	public com.example.bookeasy.controller.model.Booking createBooking(CreateBookingForm form) {
 		try {
 			Booking booking = bookingMapper.toEntity(form);
 			if (booking.getStatus() == null) {
@@ -61,21 +62,16 @@ public class BookingService {
 			}
 
 			Booking persistedBooking = bookingRepository.save(booking);
-			return bookingMapper.toDto(persistedBooking);
+			return bookingMapper.toModel(persistedBooking);
 		} catch (DateTimeParseException exception) {
-			RestAPIException restException = new RestAPIException(
-					HttpStatus.BAD_REQUEST,
-					"INVALID_REQUEST",
-					"Invalid booking date or time.");
-			restException.initCause(exception);
-			throw restException;
+			UiException uiException = new UiException("Incorrect date format issue. Please contect administartor.", "Date Format Error");
+			uiException.initCause(exception);
+			throw uiException;
 		} catch (DataAccessException exception) {
-			RestAPIException restException = new RestAPIException(
-					HttpStatus.INTERNAL_SERVER_ERROR,
-					"SERVER_ERROR",
-					"Unable to process booking request.");
-			restException.initCause(exception);
-			throw restException;
+			UiException uiException = new UiException("Unable to process booking request.Please contact administrator if error persists.", "SERVER_ERROR");
+			uiException.initCause(exception);
+			throw uiException;
+
 		}
 	}
 
