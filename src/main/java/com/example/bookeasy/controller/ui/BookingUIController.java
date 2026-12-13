@@ -2,6 +2,7 @@ package com.example.bookeasy.controller.ui;
 
 import jakarta.validation.Valid;
 import com.example.bookeasy.controller.model.CreateBookingForm;
+import com.example.bookeasy.exception.UiException;
 import com.example.bookeasy.service.BookingService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
