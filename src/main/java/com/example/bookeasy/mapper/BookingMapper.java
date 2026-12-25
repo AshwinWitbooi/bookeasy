@@ -5,6 +5,7 @@ import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -118,6 +119,28 @@ public class BookingMapper {
 		target.setStatus(source.getStatus());
 		target.setCreatedAt(source.getCreatedAt());
 		target.setUpdatedAt(source.getUpdatedAt());
+		return target;
+	}
+
+	public com.example.bookeasy.controller.dto.BookingList bookingListToDto(List<Booking> source) {
+		if (source == null) {
+			return null;
+		}
+
+		com.example.bookeasy.controller.dto.BookingList target =
+				new com.example.bookeasy.controller.dto.BookingList();
+		target.setBookings(source.stream().map(this::toDto).toList());
+		return target;
+	}
+
+	public com.example.bookeasy.controller.model.BookingList bookingListToModel(List<Booking> source) {
+		if (source == null) {
+			return null;
+		}
+
+		com.example.bookeasy.controller.model.BookingList target =
+				new com.example.bookeasy.controller.model.BookingList();
+		target.setBookings(source.stream().map(this::toModel).toList());
 		return target;
 	}
 
