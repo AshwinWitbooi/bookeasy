@@ -1,6 +1,7 @@
 package com.example.bookeasy.controller.api;
 
 import com.example.bookeasy.controller.dto.Booking;
+import com.example.bookeasy.controller.dto.BookingList;
 import com.example.bookeasy.controller.dto.CreateBookingRequest;
 import com.example.bookeasy.service.BookingService;
 import org.springframework.http.HttpStatus;
@@ -30,5 +31,10 @@ public class BookingsController implements BookingsApi {
 	public ResponseEntity<Booking> getBookingByReferenceNumber(String bookingReferenceNumber) {
 		Booking booking = bookingService.getBookingByReferenceNumber(bookingReferenceNumber);
 		return ResponseEntity.status(HttpStatus.OK).body(booking);
+	}
+
+	@Override
+	public ResponseEntity<BookingList> getBookingsByCustomerEmail(String customerEmail) {
+		return ResponseEntity.status(HttpStatus.OK).body(bookingService.getApiBookingList(customerEmail));
 	}
 }

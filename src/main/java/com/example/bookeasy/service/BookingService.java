@@ -105,4 +105,10 @@ public class BookingService {
 	public com.example.bookeasy.controller.model.BookingList getModelBookingList(String customerEmail) {
 		return bookingMapper.bookingListToModel(bookingRepository.findByCustomerEmail(customerEmail));
 	}
+
+	@Transactional(readOnly = true)
+	public java.util.List<com.example.bookeasy.controller.dto.Booking> getBookingsByCustomerEmail(String customerEmail) {
+		java.util.List<Booking> bookings = bookingRepository.findByCustomerEmail(customerEmail);
+		return bookings.isEmpty() ? null : bookings.stream().map(bookingMapper::toDto).toList();
+	}
 }
