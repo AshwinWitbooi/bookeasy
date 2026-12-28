@@ -7,6 +7,7 @@ package com.example.bookeasy.controller.api;
 
 import com.example.bookeasy.controller.dto.ErrorResponse;
 import com.example.bookeasy.controller.dto.Booking;
+import com.example.bookeasy.controller.dto.BookingList;
 import com.example.bookeasy.controller.dto.CreateBookingRequest;
 
 import java.util.UUID;
@@ -130,6 +131,49 @@ public interface BookingsApi {
 
     ResponseEntity<Booking> getBookingByReferenceNumber(
         @Parameter(name = "bookingReferenceNumber", description = "Unique reference number identifying the booking to retrieve.", required = true, in = ParameterIn.PATH) @PathVariable("bookingReferenceNumber") String bookingReferenceNumber
+    );
+
+    /**
+     * GET /api/booking/customer/{customerEmail} : Retrieve bookings by customer email
+     * Retrieves bookings associated with the specified customer email address.
+     *
+     * @param customerEmail Email address identifying the customer whose bookings to retrieve. (required)
+     * @return Bookings retrieved successfully. (status code 200)
+     *         or Invalid request data. (status code 400)
+     *         or Authentication required. Missing or invalid authentication. (status code 401)
+     *         or Resource not found. (status code 404)
+     *         or Internal server error. (status code 500)
+     */
+    @Operation(
+        operationId = "getBookingsByCustomerEmail",
+        summary = "Retrieve bookings by customer email",
+        description = "Retrieves bookings associated with the specified customer email address.",
+        tags = { "Bookings" },
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Bookings retrieved successfully.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = BookingList.class))
+            }),
+            @ApiResponse(responseCode = "400", description = "Invalid request data.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            }),
+            @ApiResponse(responseCode = "401", description = "Authentication required. Missing or invalid authentication.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            }),
+            @ApiResponse(responseCode = "404", description = "Resource not found.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            }),
+            @ApiResponse(responseCode = "500", description = "Internal server error.", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
+            })
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.GET,
+        value = "/api/booking/customer/{customerEmail}",
+        produces = { "application/json" }
+    )
+    ResponseEntity<BookingList> getBookingsByCustomerEmail(
+        @Parameter(name = "customerEmail", description = "Email address identifying the customer whose bookings to retrieve.", required = true, in = ParameterIn.PATH) @Email @PathVariable("customerEmail") String customerEmail
     );
 
 }
