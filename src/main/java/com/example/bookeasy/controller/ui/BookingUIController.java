@@ -20,16 +20,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class BookingUIController {
 
 	private final BookingService bookingService;
-	private final BookingRepository bookingRepository;
-	private final BookingMapper bookingMapper;
 
 	public BookingUIController(
-			BookingService bookingService,
-			BookingRepository bookingRepository,
-			BookingMapper bookingMapper) {
+			BookingService bookingService) {
 		this.bookingService = bookingService;
-		this.bookingRepository = bookingRepository;
-		this.bookingMapper = bookingMapper;
 	}
 
 	@GetMapping("/new")
@@ -52,14 +46,6 @@ public class BookingUIController {
 		return "bookings/create-booking-success";
 	}
 
-	public com.example.bookeasy.controller.dto.BookingList getApiBookingList(String customerEmail) {
-		return bookingMapper.bookingListToDto(bookingRepository.findByCustomerEmail(customerEmail));
-	}
-
-	public com.example.bookeasy.controller.model.BookingList getModelBookingList(String customerEmail) {
-		return bookingMapper.bookingListToModel(bookingRepository.findByCustomerEmail(customerEmail));
-	}
-
 	@GetMapping("/retrieve")
 	public String showRetrieveBookingForm() {
 		return "bookings/retrieve-booking";
@@ -72,6 +58,11 @@ public class BookingUIController {
 		model.addAttribute("bookingReference", bookingReference);
 		model.addAttribute("booking", bookingService.getUIBookingByReferenceNumber(bookingReference));
 		return "bookings/retrieve-booking-result";
+	}
+
+	@GetMapping("/list")
+	public String showListBookingsForm() {
+		return "bookings/list-bookings";
 	}
 
 	@GetMapping("/main")
